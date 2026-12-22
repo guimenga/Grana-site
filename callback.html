@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  Grana Bank Test: bounce page (decision 05, option B). Static, stores
+  nothing, loads nothing. The bank sends the browser here with a one-time
+  code; this page hands it straight to the test app through a
+  grana-bank-test:// link, and shows the address for option C. The code is
+  useless without the private key that lives only on Gui's Mac.
+  Not published yet: publishing it (for example on GitHub Pages) is Gui's call.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JG9qkdNNdvjWCgHNcRdthXCN/7rxZXC11NkOInsSFvI='; style-src 'unsafe-inline'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Grana · voltando ao app</title>
+  </head>
+  <body style="font-family: -apple-system, sans-serif; margin: 40px">
+    <p>Voltando para o app de teste...</p>
+    <p>Se nada acontecer, copie o endereço desta página e cole no app.</p>
+    <script>
+      // Only the code and state go to the app; nothing is sent anywhere else.
+      var p = new URLSearchParams(location.search)
+      var q = new URLSearchParams()
+      ;['code', 'state', 'error', 'error_description'].forEach(function (k) {
+        if (p.has(k)) q.set(k, p.get(k))
+      })
+      if (q.has('state')) location.href = 'grana-bank-test://callback?' + q.toString()
+    </script>
+  </body>
+</html>
